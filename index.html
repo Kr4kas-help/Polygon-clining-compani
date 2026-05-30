@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КлинМастер — Клининговая компания</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #FF6B00;
+            --accent-hover: #E85D00;
+            --accent-glow: rgba(255, 107, 0, 0.2);
+            --accent-light: #FFF3E8;
+            --white: #FFFFFF;
+            --bg-light: #F7F7F8;
+            --bg-dark: #1A1D23;
+            --text-primary: #1A1D23;
+            --text-secondary: #5A5E67;
+            --text-muted: #9397A1;
+            --border: #E5E6E9;
+            --border-light: #F0F0F2;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+            --shadow-accent: 0 8px 30px rgba(255, 107, 0, 0.25);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s ease;
+        }
+        .header.scrolled { box-shadow: var(--shadow-sm); }
+        .header-inner {
+            height: 68px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon {
+            width: 38px; height: 38px; background: var(--accent);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(255,107,0,0.3);
+        }
+        .logo-icon svg { color: #fff; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-name { font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; color: var(--text-primary); }
+        .logo-name span { color: var(--accent); }
+        .logo-desc { font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+
+        .nav { display: flex; align-items: center; gap: 32px; }
+        .nav a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.3s; }
+        .nav a:hover { color: var(--text-primary); }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .header-phone { text-align: right; }
+        .header-phone a { color: var(--text-primary); text-decoration: none; font-size: 15px; font-weight: 700; display: block; }
+        .header-phone small { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+        .btn-header {
+            padding: 10px 22px; background: var(--accent); color: #fff; border: none;
+            border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; box-shadow: var(--shadow-accent);
+        }
+        .btn-header:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        .mobile-toggle {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer;
+            padding: 5px; background: none; border: none;
+        }
+        .mobile-toggle span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all 0.3s; }
+
+        .mobile-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.98);
+            z-index: 1001; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+        }
+        .mobile-overlay.active { display: flex; }
+        .mobile-overlay a { color: var(--text-primary); text-decoration: none; font-size: 22px; font-weight: 700; transition: color 0.3s; }
+        .mobile-overlay a:hover { color: var(--accent); }
+        .mobile-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--text-primary); font-size: 30px; cursor: pointer; }
+
+        /* ===== HERO ===== */
+        .hero { padding-top: 68px; }
+        .hero-inner {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+            padding: 60px 0 80px;
+        }
+        .hero-title { font-size: clamp(36px, 4.5vw, 54px); font-weight: 900; line-height: 1.08; letter-spacing: -2px; margin-bottom: 20px; }
+        .hero-subtitle { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; max-width: 440px; }
+
+        .hero-features { display: flex; gap: 28px; margin-bottom: 36px; }
+        .hero-feature { display: flex; align-items: center; gap: 10px; }
+        .hero-feature-icon {
+            width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .hero-feature-icon svg { color: var(--accent); }
+        .hero-feature span { font-size: 12px; color: var(--text-secondary); font-weight: 500; line-height: 1.3; }
+
+        .hero-buttons { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px;
+            background: var(--accent); color: #fff; border: none; border-radius: 12px;
+            font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.3s;
+            text-decoration: none; box-shadow: var(--shadow-accent);
+        }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 35px rgba(255,107,0,0.35); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px;
+            background: transparent; color: var(--text-primary); border: 1.5px solid var(--border);
+            border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; text-decoration: none;
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .hero-response { font-size: 13px; color: var(--text-muted); margin-top: 16px; display: flex; align-items: center; gap: 6px; }
+        .hero-response svg { color: var(--accent); }
+
+        /* Calculator */
+        .calc-card {
+            background: var(--bg-dark); border-radius: var(--radius-xl); padding: 36px;
+            color: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .calc-title { font-size: 22px; font-weight: 800; margin-bottom: 28px; letter-spacing: -0.5px; }
+        .calc-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.55); margin-bottom: 8px; display: block; }
+        .calc-input {
+            width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+            color: #fff; font-size: 14px; font-family: 'Inter', sans-serif;
+            outline: none; transition: border-color 0.3s;
+        }
+        .calc-input:focus { border-color: var(--accent); }
+        .calc-input::placeholder { color: rgba(255,255,255,0.3); }
+        .calc-input option { background: var(--bg-dark); color: #fff; }
+
+        .calc-row { margin-bottom: 20px; }
+        .calc-row-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .calc-range-wrapper { margin-bottom: 20px; }
+        .calc-range-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .calc-range-val { font-size: 14px; font-weight: 700; color: var(--accent); }
+        .calc-range {
+            width: 100%; -webkit-appearance: none; appearance: none; height: 6px;
+            background: rgba(255,255,255,0.1); border-radius: 3px; outline: none;
+        }
+        .calc-range::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; background: var(--accent);
+            border-radius: 50%; cursor: pointer; box-shadow: 0 2px 8px rgba(255,107,0,0.4);
+        }
+        .calc-range::-moz-range-thumb {
+            width: 18px; height: 18px; background: var(--accent); border-radius: 50%;
+            cursor: pointer; border: none;
+        }
+        .calc-range-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+        .calc-range-labels span { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+        .calc-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 24px 0; }
+        .calc-total-label { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+        .calc-total { font-size: 32px; font-weight: 900; letter-spacing: -1px; margin-bottom: 20px; }
+        .calc-total span { font-size: 18px; color: rgba(255,255,255,0.45); font-weight: 500; }
+
+        .calc-bottom { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
+        .calc-floor { display: flex; gap: 8px; }
+        .calc-floor input {
+            width: 80px; padding: 10px 12px; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff;
+            font-size: 14px; font-weight: 600; text-align: center; font-family: 'Inter', sans-serif; outline: none;
+        }
+        .calc-floor input:focus { border-color: var(--accent); }
+        .calc-floor .sep { color: rgba(255,255,255,0.3); align-self: center; font-weight: 600; }
+        .btn-calc {
+            padding: 14px 28px; background: var(--accent); color: #fff; border: none;
+            border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s; box-shadow: var(--shadow-accent); white-space: nowrap;
+        }
+        .btn-calc:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        /* ===== QUIZ ===== */
+        .quiz-section { background: var(--bg-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+        .quiz-inner { padding: 48px 0; }
+        .quiz-header { display: flex; align-items: flex-start; gap: 48px; margin-bottom: 32px; }
+        .quiz-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 10px; }
+        .quiz-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-width: 200px; }
+        .quiz-btn {
+            padding: 12px 24px; background: var(--white); border: 1.5px solid var(--border);
+            border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--text-primary);
+            cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+        }
+        .quiz-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        .quiz-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--border); border-radius: 14px;
+            padding: 28px 20px; text-align: center; cursor: pointer; transition: all 0.3s;
+        }
+        .quiz-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+        .quiz-card.active { border-color: var(--accent); background: var(--accent-light); }
+        .quiz-card-icon { width: 56px; height: 56px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: color 0.3s; }
+        .quiz-card.active .quiz-card-icon { color: var(--accent); }
+        .quiz-card-num { font-size: 18px; font-weight: 800; color: var(--text-muted); margin-bottom: 4px; transition: color 0.3s; }
+        .quiz-card.active .quiz-card-num { color: var(--accent); }
+        .quiz-card-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+
+        /* ===== SECTION COMMON ===== */
+        .section { padding: 80px 0; }
+        .section-label { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+        .section-title { font-size: clamp(28px, 3.5vw, 40px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 14px; }
+        .section-subtitle { font-size: 15px; color: var(--text-secondary); max-width: 500px; line-height: 1.7; margin-bottom: 40px; }
+
+        /* ===== SERVICES ===== */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .service-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+            padding: 32px 28px; transition: all 0.3s;
+        }
+        .service-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .service-icon {
+            width: 48px; height: 48px; background: var(--accent-light); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+        }
+        .service-icon svg { color: var(--accent); }
+        .service-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+        .service-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .service-price { font-size: 20px; font-weight: 800; color: var(--accent); }
+        .service-price span { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+        /* ===== ADVANTAGES ===== */
+        .advantages-section { background: var(--bg-light); }
+        .advantages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .advantage-card {
+            background: var(--white); border: 1px solid var(--border-light); border-radius: 16px;
+            padding: 32px 24px; text-align: center; transition: all 0.3s;
+        }
+        .advantage-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .advantage-icon {
+            width: 56px; height: 56px; background: var(--accent-light); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+        }
+        .advantage-icon svg { color: var(--accent); }
+        .advantage-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .advantage-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ===== PRICING ===== */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+        .pricing-card {
+            background: var(--white); border: 1.5px solid var(--border); border-radius: 20px;
+            padding: 36px 28px; transition: all 0.3s; position: relative;
+        }
+        .pricing-card.featured { border-color: var(--accent); box-shadow: var(--shadow-accent); }
+        .pricing-card.featured::before {
+            content: 'ПОПУЛЯРНЫЙ'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            padding: 5px 18px; background: var(--accent); color: #fff; border-radius: 20px;
+            font-size: 10px; font-weight: 800; letter-spacing: 2px;
+        }
+        .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .pricing-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .pricing-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+        .pricing-price { font-size: 36px; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 4px; }
+        .pricing-price span { font-size: 14px; color: var(--text-muted); font-weight: 500; letter-spacing: 0; }
+        .pricing-period { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+        .pricing-features { list-style: none; margin-bottom: 28px; }
+        .pricing-features li {
+            padding: 8px 0; font-size: 13px; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light);
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li svg { color: var(--accent); flex-shrink: 0; }
+        .pricing-btn {
+            width: 100%; padding: 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; text-align: center; display: block; text-decoration: none;
+        }
+        .pricing-btn.primary { background: var(--accent); color: #fff; border: none; box-shadow: var(--shadow-accent); }
+        .pricing-btn.primary:hover { background: var(--accent-hover); }
+        .pricing-btn.outline { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border); }
+        .pricing-btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ===== STEPS ===== */
+        .steps-section { background: var(--bg-light); }
+        .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+        .steps-grid::before {
+            content: ''; position: absolute; top: 36px; left: 15%; right: 15%;
+            height: 2px; background: var(--border); z-index: 0;
+        }
+        .step-card { text-align: center; position: relative; z-index: 1; }
+        .step-num {
+            width: 72px; height: 72px; background: var(--white); border: 2px solid var(--border);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 18px; font-size: 24px; font-weight: 900; color: var(--accent); transition: all 0.3s;
+        }
+        .step-card:hover .step-num { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--shadow-accent); }
+        .step-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .step-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ===== REVIEWS ===== */
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .review-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+            padding: 28px; transition: all 0.3s;
+        }
+        .review-card:hover { box-shadow: var(--shadow-md); }
+        .review-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+        .review-stars svg { color: var(--accent); }
+        .review-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
+        .review-author { display: flex; align-items: center; gap: 12px; }
+        .review-avatar {
+            width: 42px; height: 42px; border-radius: 50%; background: var(--accent-light);
+            display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--accent);
+        }
+        .review-name { font-size: 14px; font-weight: 700; }
+        .review-info { font-size: 11px; color: var(--text-muted); }
+
+        /* ===== FAQ ===== */
+        .faq-section { background: var(--bg-light); }
+        .faq-list { max-width: 800px; }
+        .faq-item {
+            background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+            margin-bottom: 12px; overflow: hidden; transition: border-color 0.3s;
+        }
+        .faq-item.active { border-color: var(--accent); box-shadow: 0 4px 20px var(--accent-glow); }
+        .faq-question {
+            padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-size: 15px; font-weight: 600; transition: color 0.3s; user-select: none;
+        }
+        .faq-question:hover { color: var(--accent); }
+        .faq-toggle {
+            width: 28px; height: 28px; background: var(--bg-light); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s;
+        }
+        .faq-item.active .faq-toggle { background: var(--accent); transform: rotate(45deg); }
+        .faq-toggle svg { color: var(--text-muted); }
+        .faq-item.active .faq-toggle svg { color: #fff; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+        .faq-answer-inner { padding: 0 24px 20px; font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* ===== CONTACTS ===== */
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .contact-form { display: flex; flex-direction: column; gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.3px; }
+        .form-input {
+            padding: 14px 16px; background: var(--bg-light); border: 1.5px solid var(--border-light);
+            border-radius: 10px; color: var(--text-primary); font-size: 14px; font-family: 'Inter', sans-serif;
+            transition: all 0.3s; outline: none;
+        }
+        .form-input:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .form-input::placeholder { color: var(--text-muted); }
+        .form-input select { appearance: auto; }
+        textarea.form-input { resize: vertical; min-height: 100px; }
+        .contacts-info { display: flex; flex-direction: column; gap: 20px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+        .contact-icon {
+            width: 44px; height: 44px; background: var(--accent-light); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .contact-icon svg { color: var(--accent); }
+        .contact-label { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; font-weight: 500; }
+        .contact-value { font-size: 15px; font-weight: 600; }
+        .contact-value a { color: var(--text-primary); text-decoration: none; transition: color 0.3s; }
+        .contact-value a:hover { color: var(--accent); }
+
+        /* ===== FOOTER ===== */
+        .footer { background: var(--bg-dark); color: #fff; padding: 60px 0 28px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand .logo { margin-bottom: 16px; }
+        .footer-brand .logo-name { color: #fff; }
+        .footer-brand .logo-desc { color: rgba(255,255,255,0.4); }
+        .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 280px; }
+        .footer-social { display: flex; gap: 10px; margin-top: 18px; }
+        .footer-social a {
+            width: 38px; height: 38px; background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.6); transition: all 0.3s; text-decoration: none;
+        }
+        .footer-social a:hover { border-color: var(--accent); color: var(--accent); background: rgba(255,107,0,0.08); }
+        .footer-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 18px; letter-spacing: 0.3px; }
+        .footer-col a {
+            display: block; color: rgba(255,255,255,0.5); text-decoration: none;
+            font-size: 13px; padding: 5px 0; transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--accent); }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+        .scroll-top {
+            position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px;
+            background: var(--accent); border: none; border-radius: 50%; color: #fff;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            z-index: 998; opacity: 0; transform: translateY(20px); transition: all 0.3s;
+            box-shadow: var(--shadow-accent);
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .quiz-cards { grid-template-columns: repeat(3, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-card:last-child { grid-column: 1 / -1; max-width: 400px; margin: 0 auto; }
+            .steps-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid::before { display: none; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav, .header-phone { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero-inner { padding: 30px 0 50px; }
+            .hero-features { flex-direction: column; gap: 12px; }
+            .hero-buttons { flex-direction: column; }
+            .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+            .calc-card { padding: 24px; }
+            .calc-row-inline, .calc-bottom { grid-template-columns: 1fr; }
+            .section { padding: 50px 0; }
+            .quiz-header { flex-direction: column; gap: 20px; }
+            .quiz-cards { grid-template-columns: repeat(2, 1fr); }
+            .services-grid, .advantages-grid, .pricing-grid, .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
+            .pricing-card:last-child { max-width: none; }
+            .contacts-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 1. HEADER -->
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="logo-text">
+                <div class="logo-name"><span>Клин</span>Мастер</div>
+                <div class="logo-desc">служба клининга</div>
+            </div>
+        </a>
+        <nav class="nav">
+            <a href="#services">Услуги</a>
+            <a href="#pricing">Тарифы</a>
+            <a href="#steps">Этапы</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="header-right">
+            <div class="header-phone">
+                <a href="tel:88005558777">8 (800) 555-87-77</a>
+                <small>ежедневно 8:00–22:00</small>
+            </div>
+            <a href="#contacts" class="btn-header">Заказать уборку</a>
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileNav">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#services" onclick="closeMobileNav()">Услуги</a>
+    <a href="#pricing" onclick="closeMobileNav()">Тарифы</a>
+    <a href="#steps" onclick="closeMobileNav()">Этапы</a>
+    <a href="#reviews" onclick="closeMobileNav()">Отзывы</a>
+    <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+    <a href="#contacts" onclick="closeMobileNav()">Контакты</a>
+</div>
+
+<!-- 2. HERO + CALCULATOR -->
+<section class="hero" id="hero">
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <h1 class="hero-title">Чистота без<br>стресса<br>и переплат</h1>
+            <p class="hero-subtitle">Аккуратно уберём ваш дом или офис в срок. Фиксированная цена, опытные специалисты, экологичные средства.</p>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <span>Работаем<br>по договору</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <span>Фиксированная<br>цена</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <span>Страхование<br>имущества</span>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn-primary">
+                    Рассчитать стоимость
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="#contacts" class="btn-outline">Оставить заявку</a>
+            </div>
+            <div class="hero-response">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Ответим за 15 минут
+            </div>
+        </div>
+
+        <div class="calc-card">
+            <div class="calc-title">Калькулятор уборки</div>
+            <div class="calc-row-inline">
+                <div class="calc-row">
+                    <label class="calc-label">Тип помещения</label>
+                    <select class="calc-input" id="calcType">
+                        <option value="apartment">Квартира</option>
+                        <option value="house">Дом / Коттедж</option>
+                        <option value="office">Офис</option>
+                        <option value="commercial">Коммерческое</option>
+                    </select>
+                </div>
+                <div class="calc-row">
+                    <label class="calc-label">Тип уборки</label>
+                    <select class="calc-input" id="calcService">
+                        <option value="regular">Поддерживающая</option>
+                        <option value="deep">Генеральная</option>
+                        <option value="after">После ремонта</option>
+                        <option value="eco">Эко-уборка</option>
+                    </select>
+                </div>
+            </div>
+            <div class="calc-range-wrapper">
+                <div class="calc-range-header">
+                    <label class="calc-label" style="margin:0">Площадь</label>
+                    <span class="calc-range-val" id="areaVal">75 м²</span>
+                </div>
+                <input type="range" class="calc-range" id="areaRange" min="20" max="300" value="75">
+                <div class="calc-range-labels"><span>20 м²</span><span>300 м²</span></div>
+            </div>
+            <div class="calc-range-wrapper">
+                <div class="calc-range-header">
+                    <label class="calc-label" style="margin:0">Количество комнат</label>
+                    <span class="calc-range-val" id="roomsVal">3</span>
+                </div>
+                <input type="range" class="calc-range" id="roomsRange" min="1" max="10" value="3">
+                <div class="calc-range-labels"><span>1</span><span>10</span></div>
+            </div>
+            <div class="calc-divider"></div>
+            <div class="calc-total-label">Предварительная стоимость</div>
+            <div class="calc-total" id="calcTotal">4 850 <span>₽</span></div>
+            <div class="calc-bottom">
+                <div>
+                    <label class="calc-label">Этаж (откуда / куда)</label>
+                    <div class="calc-floor">
+                        <input type="number" value="3" min="1" max="30">
+                        <span class="sep">/</span>
+                        <input type="number" value="1" min="1" max="30">
+                    </div>
+                </div>
+                <button class="btn-calc" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. QUIZ -->
+<section class="quiz-section" id="quiz">
+    <div class="container quiz-inner">
+        <div class="quiz-header fade-up">
+            <div>
+                <div class="quiz-title">Квиз: что нужно<br>убрать?</div>
+                <div class="quiz-desc">Ответьте на 5 вопросов и получите точный расчёт стоимости.</div>
+            </div>
+            <button class="quiz-btn" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">
+                Пройти квиз
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+        </div>
+        <div class="quiz-cards fade-up">
+            <div class="quiz-card active">
+                <div class="quiz-card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V3h18v19"/><path d="M3 12h18"/><path d="M8 3v19"/><path d="M16 3v19"/></svg></div>
+                <div class="quiz-card-num">1</div>
+                <div class="quiz-card-label">Мебель</div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="4" y1="10" x2="20" y2="10"/></svg></div>
+                <div class="quiz-card-num">2</div>
+                <div class="quiz-card-label">Бытовая техника</div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+                <div class="quiz-card-num">3</div>
+                <div class="quiz-card-label">Кухня и санузел</div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="quiz-card-num">4</div>
+                <div class="quiz-card-label">Окна и полы</div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                <div class="quiz-card-num">5</div>
+                <div class="quiz-card-label">Дополнительно</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. SERVICES -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="fade-up">
+            <div class="section-label">Услуги</div>
+            <h2 class="section-title">Виды уборки</h2>
+            <p class="section-subtitle">Подберём оптимальный вариант под ваши задачи и бюджет.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                <h3 class="service-title">Поддерживающая уборка</h3>
+                <p class="service-desc">Регулярная уборка квартиры или офиса: пыль, полы, кухня, санузел. Для еженедельного поддержания чистоты.</p>
+                <div class="service-price">от 2 500 <span>₽</span></div>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                <h3 class="service-title">Генеральная уборка</h3>
+                <p class="service-desc">Глубокая очистка каждого уголка: мойка окон, чистка техники, удаление застарелых загрязнений.</p>
+                <div class="service-price">от 5 900 <span>₽</span></div>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg></div>
+                <h3 class="service-title">После ремонта</h3>
+                <p class="service-desc">Удаление строительной пыли, остатков материалов, мойка окон и всех поверхностей. Полная подготовка к заселению.</p>
+                <div class="service-price">от 7 500 <span>₽</span></div>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3 class="service-title">Эко-уборка</h3>
+                <p class="service-desc">Только сертифицированные экологичные средства. Безопасно для детей, животных и аллергиков.</p>
+                <div class="service-price">от 3 800 <span>₽</span></div>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <h3 class="service-title">Уборка офисов</h3>
+                <p class="service-desc">Профессиональный клининг коммерческих помещений: рабочие зоны, переговорные, зоны отдыха.</p>
+                <div class="service-price">от 4 200 <span>₽</span></div>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div>
+                <h3 class="service-title">Химчистка мебели</h3>
+                <p class="service-desc">Глубокая чистка диванов, кресел, матрасов и ковров. Удаление пятен, запахов и аллергенов.</p>
+                <div class="service-price">от 3 000 <span>₽</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. ADVANTAGES -->
+<section class="advantages-section" id="advantages">
+    <div class="container section">
+        <div class="fade-up">
+            <div class="section-label">Преимущества</div>
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <p class="section-subtitle">Мы заботимся о каждой детали, чтобы вы наслаждались чистотой без забот.</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card fade-up">
+                <div class="advantage-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                <h3 class="advantage-title">Гарантия качества</h3>
+                <p class="advantage-desc">Если вас что-то не устроит — бесплатно переделаем в течение 24 часов.</p>
+            </div>
+            <div class="advantage-card fade-up">
+                <div class="advantage-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <h3 class="advantage-title">Точно в срок</h3>
+                <p class="advantage-desc">Приезжаем вовремя и укладываемся в согласованные сроки без исключений.</p>
+            </div>
+            <div class="advantage-card fade-up">
+                <div class="advantage-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3 class="advantage-title">Эко-средства</h3>
+                <p class="advantage-desc">Используем гипоаллергенные сертифицированные средства, безопасные для всей семьи.</p>
+            </div>
+            <div class="advantage-card fade-up">
+                <div class="advantage-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <h3 class="advantage-title">Обученный персонал</h3>
+                <p class="advantage-desc">Все сотрудники проходят обучение и аттестацию. Работаем по договору.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. PRICING -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div class="fade-up">
+            <div class="section-label">Тарифы</div>
+            <h2 class="section-title">Выберите свой план</h2>
+            <p class="section-subtitle">Прозрачные цены без скрытых доплат. Скидки при регулярных заказах.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card fade-up">
+                <div class="pricing-name">Разовая уборка</div>
+                <div class="pricing-desc">Для тех, кто хочет попробовать</div>
+                <div class="pricing-price">2 500 <span>₽</span></div>
+                <div class="pricing-period">за уборку до 60 м²</div>
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Протирка всех поверхностей</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Мытьё полов</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Уборка кухни и санузла</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Вынос мусора</li>
+                </ul>
+                <a href="#contacts" class="pricing-btn outline">Заказать</a>
+            </div>
+            <div class="pricing-card featured fade-up">
+                <div class="pricing-name">Еженедельная</div>
+                <div class="pricing-desc">Самый популярный вариант</div>
+                <div class="pricing-price">8 900 <span>₽</span></div>
+                <div class="pricing-period">4 уборки в месяц</div>
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Всё из «Разовой уборки»</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Скидка 15%</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Приоритетное бронирование</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Персональный менеджер</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Бесплатная доп. уборка</li>
+                </ul>
+                <a href="#contacts" class="pricing-btn primary">Заказать</a>
+            </div>
+            <div class="pricing-card fade-up">
+                <div class="pricing-name">Премиум</div>
+                <div class="pricing-desc">Максимум чистоты и заботы</div>
+                <div class="pricing-price">15 900 <span>₽</span></div>
+                <div class="pricing-period">8 уборок в месяц</div>
+                <ul class="pricing-features">
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Всё из «Еженедельной»</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Скидка 25%</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Глажка белья включена</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Мытьё окон раз в месяц</li>
+                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>VIP-поддержка 24/7</li>
+                </ul>
+                <a href="#contacts" class="pricing-btn outline">Заказать</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. STEPS -->
+<section class="steps-section" id="steps">
+    <div class="container section">
+        <div class="fade-up">
+            <div class="section-label">Как мы работаем</div>
+            <h2 class="section-title">4 простых шага</h2>
+            <p class="section-subtitle">От заявки до идеально чистого помещения — быстро и без лишних хлопот.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card fade-up">
+                <div class="step-num">1</div>
+                <h3 class="step-title">Оставьте заявку</h3>
+                <p class="step-desc">Заполните форму или позвоните нам. Расскажите о помещении и пожеланиях.</p>
+            </div>
+            <div class="step-card fade-up">
+                <div class="step-num">2</div>
+                <h3 class="step-title">Расчёт стоимости</h3>
+                <p class="step-desc">Менеджер свяжется с вами за 15 минут и назовёт точную фиксированную цену.</p>
+            </div>
+            <div class="step-card fade-up">
+                <div class="step-num">3</div>
+                <h3 class="step-title">Выполнение уборки</h3>
+                <p class="step-desc">Команда приезжает в назначенное время со всем необходимым оборудованием.</p>
+            </div>
+            <div class="step-card fade-up">
+                <div class="step-num">4</div>
+                <h3 class="step-title">Приёмка и оплата</h3>
+                <p class="step-desc">Вы проверяете результат. Оплата только после вашей полной удовлетворённости.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. REVIEWS -->
+<section class="section" id="reviews">
+    <div class="container">
+        <div class="fade-up">
+            <div class="section-label">Отзывы</div>
+            <h2 class="section-title">Что говорят клиенты</h2>
+            <p class="section-subtitle">Честные отзывы от людей, которые доверили нам свои дома и офисы.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card fade-up">
+                <div class="review-stars">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-text">«Заказываю поддерживающую уборку каждую неделю уже полгода. Квартира всегда в идеальном состоянии. Ребята пунктуальные и аккуратные!»</p>
+                <div class="review-author">
+                    <div class="review-avatar">АК</div>
+                    <div><div class="review-name">Анна Кузнецова</div><div class="review-info">Клиент 6 месяцев</div></div>
+                </div>
+            </div>
+            <div class="review-card fade-up">
+                <div class="review-stars">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-text">«После ремонта квартира была в ужасном состоянии. КлинМастер справились за один день — всё блестит! Рекомендую всем.»</p>
+                <div class="review-author">
+                    <div class="review-avatar">ДП</div>
+                    <div><div class="review-name">Дмитрий Попов</div><div class="review-info">Уборка после ремонта</div></div>
+                </div>
+            </div>
+            <div class="review-card fade-up">
+                <div class="review-stars">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-text">«У нас офис 200 м², и КлинМастер убирают его 3 раза в неделю. Сотрудники довольны, а мне не приходится контролировать процесс.»</p>
+                <div class="review-author">
+                    <div class="review-avatar">ЕС</div>
+                    <div><div class="review-name">Елена Смирнова</div><div class="review-info">Корпоративный клиент</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="faq-section" id="faq">
+    <div class="container section">
+        <div class="fade-up">
+            <div class="section-label">FAQ</div>
+            <h2 class="section-title">Частые вопросы</h2>
+            <p class="section-subtitle">Ответы на самые популярные вопросы наших клиентов.</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item active fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Какие средства вы используете?
+                    <div class="faq-toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-answer" style="max-height:200px"><div class="faq-answer-inner">Мы используем профессиональные сертифицированные средства ведущих брендов. По запросу доступна эко-уборка с гипоаллергенными составами, безопасными для детей и домашних животных.</div></div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Сколько времени занимает уборка?
+                    <div class="faq-toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-answer"><div class="faq-answer-inner">Поддерживающая уборка квартиры до 60 м² занимает 2–3 часа. Генеральная уборка — 4–6 часов. Точное время зависит от состояния помещения и ваших пожеланий.</div></div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Нужно ли мне быть дома во время уборки?
+                    <div class="faq-toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-answer"><div class="faq-answer-inner">Нет, это не обязательно. Вы можете передать ключи нашему менеджеру. Все сотрудники проходят проверку и работают по договору с полной материальной ответственностью.</div></div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Что если меня не устроит результат?
+                    <div class="faq-toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-answer"><div class="faq-answer-inner">Мы предоставляем гарантию качества. Если вас что-то не устроит, мы бесплатно переделаем работу в течение 24 часов. В редких случаях возможна полная компенсация.</div></div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Можно ли отменить или перенести уборку?
+                    <div class="faq-toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-answer"><div class="faq-answer-inner">Да, вы можете отменить или перенести уборку бесплатно, если предупредите нас не менее чем за 4 часа до назначенного времени. Для постоянных клиентов условия ещё гибче.</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. CONTACTS + FOOTER -->
+<section class="section" id="contacts">
+    <div class="container">
+        <div class="fade-up">
+            <div class="section-label">Контакты</div>
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-subtitle">Закажите уборку прямо сейчас — ответим за 15 минут.</p>
+        </div>
+        <div class="contacts-grid">
+            <form class="contact-form fade-up" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" class="form-input" placeholder="Введите имя" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Телефон</label>
+                    <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Тип уборки</label>
+                    <select class="form-input">
+                        <option>Поддерживающая уборка</option>
+                        <option>Генеральная уборка</option>
+                        <option>После ремонта</option>
+                        <option>Эко-уборка</option>
+                        <option>Уборка офиса</option>
+                        <option>Химчистка мебели</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Комментарий</label>
+                    <textarea class="form-input" placeholder="Расскажите о помещении и пожеланиях..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+                    Заказать уборку
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </form>
+            <div class="contacts-info fade-up">
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <div><div class="contact-label">Телефон</div><div class="contact-value"><a href="tel:88005558777">8 (800) 555-87-77</a></div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                    <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:info@cleanmaster.ru">info@cleanmaster.ru</a></div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <div><div class="contact-label">Режим работы</div><div class="contact-value">Ежедневно 8:00 – 22:00</div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div><div class="contact-label">Адрес</div><div class="contact-value">г. Москва, ул. Чистая, д. 42</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+                    <div class="logo-text">
+                        <div class="logo-name"><span>Клин</span>Мастер</div>
+                        <div class="logo-desc">служба клининга</div>
+                    </div>
+                </a>
+                <p>Профессиональный клининг для дома и офиса. Работаем с 2015 года, более 15 000 довольных клиентов.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+                    <a href="#" aria-label="VK"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.847 2.49 2.27 4.675 2.854 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <a href="#">Поддерживающая уборка</a>
+                <a href="#">Генеральная уборка</a>
+                <a href="#">После ремонта</a>
+                <a href="#">Эко-уборка</a>
+                <a href="#">Уборка офисов</a>
+                <a href="#">Химчистка мебели</a>
+            </div>
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <a href="#">О нас</a>
+                <a href="#">Наша команда</a>
+                <a href="#">Вакансии</a>
+                <a href="#">Блог</a>
+                <a href="#">Партнёрам</a>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия использования</a>
+                <a href="#">Возврат средств</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 КлинМастер. Все права защищены.</p>
+            <p>Сделано с ❤️ для вашей чистоты</p>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+    // Header scroll
+    const header = document.getElementById('header');
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+    });
+
+    // Mobile nav
+    document.getElementById('mobileToggle').addEventListener('click', () => document.getElementById('mobileNav').classList.add('active'));
+    document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileNav').classList.remove('active'));
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('active'); }
+
+    // Calculator
+    const areaRange = document.getElementById('areaRange');
+    const roomsRange = document.getElementById('roomsRange');
+    const areaVal = document.getElementById('areaVal');
+    const roomsVal = document.getElementById('roomsVal');
+    const calcTotal = document.getElementById('calcTotal');
+
+    function updateCalc() {
+        const area = parseInt(areaRange.value);
+        const rooms = parseInt(roomsRange.value);
+        const service = document.getElementById('calcService').value;
+        const type = document.getElementById('calcType').value;
+        areaVal.textContent = area + ' м²';
+        roomsVal.textContent = rooms;
+        let basePrice = area * 35 + rooms * 400;
+        switch(service) { case 'deep': basePrice *= 1.8; break; case 'after': basePrice *= 2.2; break; case 'eco': basePrice *= 1.4; break; }
+        switch(type) { case 'house': basePrice *= 1.2; break; case 'office': basePrice *= 0.9; break; case 'commercial': basePrice *= 0.8; break; }
+        calcTotal.innerHTML = Math.round(basePrice).toLocaleString('ru-RU') + ' <span>₽</span>';
+    }
+    areaRange.addEventListener('input', updateCalc);
+    roomsRange.addEventListener('input', updateCalc);
+    document.getElementById('calcType').addEventListener('change', updateCalc);
+    document.getElementById('calcService').addEventListener('change', updateCalc);
+    updateCalc();
+
+    // Quiz cards
+    document.querySelectorAll('.quiz-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.quiz-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+        });
+    });
+
+    // FAQ
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('active'); i.querySelector('.faq-answer').style.maxHeight = '0'; });
+        if (!isActive) { item.classList.add('active'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+    }
+
+    // Form
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✓ Заявка отправлена!';
+        btn.style.background = '#22c55e';
+        btn.style.boxShadow = '0 8px 30px rgba(34,197,94,0.25)';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.boxShadow = ''; e.target.reset(); }, 3000);
+    }
+
+    // Fade-up
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
